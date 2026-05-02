@@ -1,0 +1,13 @@
+# Files we don't need in the image
+.git
+.gitignore
+.DS_Store
+node_modules
+uploads
+scraps
+*.md
+*.napkin
+.review
+.openmanifest*
+README.dokploy.md
+docker-compose.yml

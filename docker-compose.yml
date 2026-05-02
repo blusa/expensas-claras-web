@@ -1,0 +1,15 @@
+# Optional: only used for local testing.
+# In Dokploy you typically just point at the Dockerfile — you don't need this file.
+services:
+  web:
+    build: .
+    image: expensas-claras-landing:latest
+    container_name: expensas-claras-landing
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3

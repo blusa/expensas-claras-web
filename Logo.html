@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Expensas Claras — Marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: oklch(0.985 0.008 90);
+    --bg-2: oklch(0.965 0.012 90);
+    --paper: oklch(0.995 0.004 90);
+    --ink: oklch(0.18 0.012 80);
+    --ink-2: oklch(0.36 0.012 80);
+    --ink-3: oklch(0.55 0.012 80);
+    --rule: oklch(0.86 0.012 80);
+    --accent: oklch(0.62 0.14 155);
+    --accent-ink: oklch(0.32 0.10 155);
+    --accent-tint: oklch(0.94 0.04 155);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family: 'Geist', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: 'Newsreader', serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .label { font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-3); }
+  .container { max-width:1200px; margin:0 auto; padding:0 32px; }
+  .card { background:var(--paper); border:1px solid var(--rule); border-radius:14px; }
+  .row { display:grid; gap:16px; }
+
+  /* ---- Mark, scalable via CSS vars ---- */
+  .ec-mark {
+    --size: 64px;
+    --ec-bg: var(--ink);
+    --ec-stamp: var(--accent);
+    --ec-check: var(--ec-bg);
+    width: var(--size); height: var(--size);
+    border-radius: calc(var(--size) * 0.22);
+    background: var(--ec-bg);
+    position: relative;
+    display:inline-block;
+    overflow: hidden;
+  }
+  .ec-mark::before {
+    content:""; position:absolute;
+    /* 40% side -> diagonal ~56.5% of container, fits inside with breathing room */
+    width: 40%; height: 40%;
+    left: 30%; top: 30%;
+    background: var(--ec-stamp);
+    border-radius: calc(var(--size) * 0.05);
+    transform: rotate(45deg);
+  }
+  .ec-mark::after {
+    content:""; position:absolute;
+    left: 30%; top: 38%; width: 40%; height: 26%;
+    background:
+      linear-gradient(45deg, transparent 46%, var(--ec-check) 46% 56%, transparent 56%) no-repeat,
+      linear-gradient(-45deg, transparent 46%, var(--ec-check) 46% 56%, transparent 56%) no-repeat;
+    background-size: 60% 100%, 60% 100%;
+    background-position: 100% 100%, 0% 50%;
+    /* fallback simpler: use SVG version below */
+    display: none;
+  }
+  /* Better: use inline SVG inside */
+  .ec-mark .check {
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    pointer-events:none;
+  }
+
+  .lockup-h { display:inline-flex; align-items:center; gap:14px; }
+  .lockup-v { display:inline-flex; flex-direction:column; align-items:center; gap:14px; }
+  .wordmark {
+    font-family:'Newsreader', serif; font-weight:500;
+    font-size: calc(var(--size, 64px) * 0.42);
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .wordmark em { color: var(--accent-ink); font-style: italic; font-weight:500; }
+
+  .swatch { display:flex; flex-direction:column; gap:6px; }
+  .swatch .chip { height:120px; border-radius:10px; border:1px solid var(--rule); }
+  .swatch .meta { display:flex; justify-content:space-between; font-size:11px; }
+
+  .grid-3 { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+  .grid-4 { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; }
+  .grid-2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+
+  .dontbox { background: var(--bg-2); padding:24px; border-radius:10px; display:flex; align-items:center; justify-content:center; min-height:140px; position:relative; }
+  .dontbox.bad::after {
+    content:""; position:absolute; inset:14px;
+    border:1px dashed oklch(0.58 0.16 25); border-radius:8px;
+  }
+  .stamp {
+    display:inline-block; padding:'4px 10px';
+    padding:4px 10px; border-radius:99px;
+    font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .stamp.ok { background: var(--accent-tint); color: var(--accent-ink); }
+  .stamp.no { background: oklch(0.94 0.04 25); color: oklch(0.42 0.16 25); }
+
+  h1 { font-family:'Newsreader', serif; font-weight:400; font-size:64px; letter-spacing:-0.02em; margin:0 0 12px; }
+  h2 { font-family:'Newsreader', serif; font-weight:500; font-size:28px; letter-spacing:-0.015em; margin:0 0 8px; }
+  p.lead { font-size:17px; color:var(--ink-2); max-width:640px; margin:0 0 28px; line-height:1.5; }
+
+  section { padding: 56px 0; border-bottom:1px solid var(--rule); }
+  section:last-of-type { border-bottom:none; }
+
+  .section-head { display:flex; gap:14px; align-items:baseline; margin-bottom:28px; padding-bottom:14px; border-bottom:1px solid var(--rule); }
+
+</style>
+</head>
+<body>
+
+<header style="border-bottom:1px solid var(--rule); padding:18px 0; background:var(--paper)">
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+    <div class="lockup-h" style="--size: 32px">
+      <span class="ec-mark" style="--size:32px">
+        <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="wordmark" style="--size:32px">Expensas <em>Claras</em></span>
+    </div>
+    <a href="Landing.html" class="mono" style="font-size:12px; color:var(--ink-2); text-decoration:none">← Volver a la landing</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <span class="label">Manual de marca · v1.0</span>
+    <h1 style="margin-top:14px">Una marca<br/><em class="serif" style="color:var(--accent-ink); font-style:italic">que rinde cuentas.</em></h1>
+    <p class="lead">El logo es un <strong>sello de aprobado</strong>: la administración firma cada gasto, y el propietario lo audita. La forma sale de tres ideas: un comprobante (rectángulo redondeado), un sello rotado (rombo), y la tilde de verificación.</p>
+
+    <!-- Hero lockup -->
+    <div class="card" style="padding:80px; display:flex; align-items:center; justify-content:center; background:var(--bg-2); margin-top:24px;">
+      <div class="lockup-h" style="--size: 120px">
+        <span class="ec-mark" style="--size:120px">
+          <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="wordmark" style="--size:120px">Expensas <em>Claras</em></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="mono" style="font-size:11px; color:var(--ink-3);">§ 01</span>
+      <span class="label">Lockups</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="padding:48px; text-align:center; display:flex; align-items:center; justify-content:center; min-height:240px">
+        <div class="lockup-h" style="--size: 72px">
+          <span class="ec-mark" style="--size:72px">
+            <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="wordmark" style="--size:72px">Expensas <em>Claras</em></span>
+        </div>
+      </div>
+      <div class="card" style="padding:48px; text-align:center; display:flex; align-items:center; justify-content:center; min-height:240px">
+        <div class="lockup-v" style="--size: 88px">
+          <span class="ec-mark" style="--size:88px">
+            <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="wordmark" style="--size:88px">Expensas <em>Claras</em></span>
+        </div>
+      </div>
+      <div class="card" style="padding:48px; text-align:center; display:flex; align-items:center; justify-content:center; min-height:200px">
+        <span class="ec-mark" style="--size:120px">
+          <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+      <div class="card" style="padding:48px; text-align:center; display:flex; align-items:center; justify-content:center; min-height:200px; background:var(--ink); color:var(--bg)">
+        <div class="lockup-h" style="--size: 72px">
+          <span class="ec-mark" style="--size:72px; --ec-bg: var(--bg); --ec-check: var(--ink);">
+            <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="wordmark" style="--size:72px; color:var(--bg)">Expensas <em style="color:var(--accent)">Claras</em></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px; display:grid; grid-template-columns: repeat(4,1fr); gap:16px">
+      <div class="card" style="padding:24px; text-align:center">
+        <div class="label" style="margin-bottom:14px">Horizontal</div>
+        <div class="lockup-h" style="--size: 36px">
+          <span class="ec-mark" style="--size:36px">
+            <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="wordmark" style="--size:36px">Expensas <em>Claras</em></span>
+        </div>
+      </div>
+      <div class="card" style="padding:24px; text-align:center">
+        <div class="label" style="margin-bottom:14px">Vertical</div>
+        <div class="lockup-v" style="--size: 44px; gap:8px">
+          <span class="ec-mark" style="--size:44px">
+            <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="wordmark" style="--size:44px">Expensas <em>Claras</em></span>
+        </div>
+      </div>
+      <div class="card" style="padding:24px; text-align:center">
+        <div class="label" style="margin-bottom:14px">Sólo isotipo</div>
+        <span class="ec-mark" style="--size:48px">
+          <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+      <div class="card" style="padding:24px; text-align:center">
+        <div class="label" style="margin-bottom:14px">Mini · favicon</div>
+        <span class="ec-mark" style="--size:24px">
+          <svg class="check" viewBox="0 0 64 64"><path d="M22 33 L30 41 L44 23" fill="none" stroke="var(--ec-check)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="mono" style="font-size:11px; color:var(--ink-3);">§ 02</span>
+      <span class="label">Construcción</span>
+    </div>
+
+    <div class="grid-2" style="align-items:start">
+      <div class="card" style="padding:48px; display:flex; align-items:center; justify-content:center; background: var(--bg-2); min-height:340px">
+        <svg viewBox="0 0 200 200" width="280" height="280">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="oklch(0.86 0.012 80)" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="200" height="200" fill="url(#grid)"/>
+          <!-- container -->
+          <rect x="20" y="20" width="160" height="160" rx="36" fill="oklch(0.18 0.012 80)"/>
+          <!-- diamond stamp -->
+          <g transform="translate(100 100) rotate(45)">
+            <rect x="-45" y="-45" width="90" height="90" rx="8" fill="oklch(0.62 0.14 155)"/>
+          </g>
+          <!-- check -->
+          <path d="M65 105 L90 130 L138 75" fill="none" stroke="oklch(0.18 0.012 80)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- guide labels -->
+          <g font-family="JetBrains Mono" font-size="9" fill="oklch(0.55 0.012 80)">
+            <text x="20" y="14">0</text>
+            <text x="178" y="14">10x</text>
+            <text x="6" y="24">0</text>
+            <text x="6" y="184">10x</text>
+            <line x1="20" y1="100" x2="180" y2="100" stroke="oklch(0.62 0.14 155)" stroke-width="0.5" stroke-dasharray="2 2"/>
+            <line x1="100" y1="20" x2="100" y2="180" stroke="oklch(0.62 0.14 155)" stroke-width="0.5" stroke-dasharray="2 2"/>
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <h2>Tres elementos.</h2>
+        <ol style="padding-left:20px; line-height:1.7; color:var(--ink-2); font-size:15px">
+          <li><strong>Contenedor</strong> — rectángulo redondeado que evoca un comprobante.</li>
+          <li><strong>Sello</strong> — un cuadrado rotado a 45°: el "approved" del administrador.</li>
+          <li><strong>Tilde</strong> — la verificación del propietario; cierra la cadena de confianza.</li>
+        </ol>
+
+        <h2 style="margin-top:32px">Tamaños mínimos</h2>
+        <p style="color:var(--ink-2); font-size:14px; line-height:1.6">El isotipo se reproduce hasta 16 px. Por debajo, usar el favicon (tilde más gruesa). El lockup horizontal nunca por debajo de 24 px de altura del isotipo.</p>
+
+        <h2 style="margin-top:32px">Espacio de respeto</h2>
+        <p style="color:var(--ink-2); font-size:14px; line-height:1.6">2x el ancho de la "x" del wordmark, en los cuatro lados. Nunca acercar otra marca o copy a esa zona.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="mono" style="font-size:11px; color:var(--ink-3);">§ 03</span>
+      <span class="label">Color</span>
+    </div>
+
+    <div class="grid-4">
+      <div class="swatch">
+        <div class="chip" style="background: oklch(0.18 0.012 80)"></div>
+        <div class="meta"><span>Tinta</span><span class="mono">#1c1a17</span></div>
+        <div class="mono" style="font-size:10px; color:var(--ink-3)">oklch(0.18 0.012 80)</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: oklch(0.62 0.14 155)"></div>
+        <div class="meta"><span>Verde sello</span><span class="mono">accent</span></div>
+        <div class="mono" style="font-size:10px; color:var(--ink-3)">oklch(0.62 0.14 155)</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: oklch(0.32 0.10 155)"></div>
+        <div class="meta"><span>Verde firma</span><span class="mono">accent-ink</span></div>
+        <div class="mono" style="font-size:10px; color:var(--ink-3)">oklch(0.32 0.10 155)</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: oklch(0.985 0.008 90); border:1px solid var(--rule)"></div>
+        <div class="meta"><span>Papel</span><span class="mono">bg</span></div>
+        <div class="mono" style="font-size:10px; color:var(--ink-3)">oklch(0.985 0.008 90)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="mono" style="font-size:11px; color:var(--ink-3);">§ 04</span>
+      <span class="label">Hacer / no hacer</span>
+    </div>
+
+    <div class="grid-3">
+      <div>
+        <div class="dontbox">
+          <span class="ec-mark" style="--size:60px">
+            <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center">
+          <span class="stamp ok">✓ Hacer</span>
+          <span style="font-size:13px; color:var(--ink-2)">Mark sobre fondo claro</span>
+        </div>
+      </div>
+      <div>
+        <div class="dontbox bad" style="background: oklch(0.78 0.18 25)">
+          <span class="ec-mark" style="--size:60px">
+            <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center">
+          <span class="stamp no">✕ No hacer</span>
+          <span style="font-size:13px; color:var(--ink-2)">Sobre colores ajenos</span>
+        </div>
+      </div>
+      <div>
+        <div class="dontbox bad" style="background: var(--bg-2)">
+          <span class="ec-mark" style="--size:60px; transform: scaleX(1.6)">
+            <svg class="check" viewBox="0 0 64 64"><path d="M24 33 L30 39 L42 25" fill="none" stroke="var(--ec-check)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center">
+          <span class="stamp no">✕ No hacer</span>
+          <span style="font-size:13px; color:var(--ink-2)">Distorsionar proporciones</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="mono" style="font-size:11px; color:var(--ink-3);">§ 05</span>
+      <span class="label">Archivos</span>
+    </div>
+    <div class="card" style="padding:32px">
+      <div class="mono" style="font-size:13px; line-height:2; color:var(--ink-2)">
+        brand/logo.svg              <span style="color:var(--ink-3)">— Mark con líneas de ledger</span><br/>
+        brand/logo-mark.svg         <span style="color:var(--ink-3)">— Isotipo (sello + tilde)</span><br/>
+        brand/logo-horizontal.svg   <span style="color:var(--ink-3)">— Lockup horizontal con wordmark</span><br/>
+        brand/favicon.svg           <span style="color:var(--ink-3)">— Variante optimizada para 16 / 32 px</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:32px 0; text-align:center; color:var(--ink-3); font-size:12px" class="mono">
+  © 2026 Expensas Claras · Manual de marca v1.0
+</footer>
+
+</body>
+</html>

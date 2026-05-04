@@ -6,8 +6,6 @@ services:
     image: expensas-claras-landing:latest
     container_name: expensas-claras-landing
     restart: unless-stopped
-    ports:
-      - "8080:80"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
       interval: 30s
